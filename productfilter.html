@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Filter & Search</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    padding: 20px;
+    margin: 0;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  #searchInput {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin: 0 auto 30px auto;
+    display: block;
+  }
+  #productsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .product-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    transition: box-shadow 0.3s ease;
+  }
+  .product-card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .product-image {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .product-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: #333;
+  }
+  .product-price {
+    color: #2a9d8f;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .product-category {
+    font-size: 0.9rem;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<h1>Product Filter & Search</h1>
+
+<input type="text" id="searchInput" placeholder="Search product by name..." aria-label="Search product by name" />
+
+<div id="productsContainer"></div>
+
+<script>
+  // Product data array
+  const products = [
+    { id: 1, name: "Wireless Headphones", price: "$99.99", category: "Electronics", image: "" },
+    { id: 2, name: "Leather Jacket", price: "$199.99", category: "Clothing", image: "https://via.placeholder.com/200x140?text=Jacket" },
+    { id: 3, name: "Gaming Mouse", price: "$49.99", category: "Electronics", image: "https://via.placeholder.com/200x140?text=Gaming+Mouse" },
+    { id: 4, name: "Cooking Book", price: "$22.50", category: "Books", image: "https://via.placeholder.com/200x140?text=Book" },
+    { id: 5, name: "Graphic T-shirt", price: "$29.95", category: "Clothing", image: "https://via.placeholder.com/200x140?text=T-shirt" },
+    { id: 6, name: "Smart Watch", price: "$150.00", category: "Electronics", image: "https://via.placeholder.com/200x140?text=Smart+Watch" },
+    { id: 7, name: "Formal Shoes", price: "$120.00", category: "Clothing", image: "https://via.placeholder.com/200x140?text=Shoes" },
+    { id: 8, name: "Electric Kettle", price: "$35.00", category: "Electronics", image: "https://via.placeholder.com/200x140?text=Kettle" },
+    { id: 9, name: "Novel: The Adventure", price: "$15.99", category: "Books", image: "https://via.placeholder.com/200x140?text=Novel" },
+    { id: 10, name: "Sports Cap", price: "$18.99", category: "Clothing", image: "https://via.placeholder.com/200x140?text=Cap" }
+  ];
+
+  const productsContainer = document.getElementById('productsContainer');
+  const searchInput = document.getElementById('searchInput');
+
+  // Function to render products filtered by search term
+  function renderProducts(filterText = "") {
+    productsContainer.innerHTML = ''; // Clear container
+
+    const filteredProducts = products.filter(product =>
+      product.name.toLowerCase().includes(filterText.toLowerCase())
+    );
+
+    if (filteredProducts.length === 0) {
+      productsContainer.innerHTML = '<p style="grid-column:1/-1; text-align:center;">No products found.</p>';
+      return;
+    }
+
+    filteredProducts.forEach(product => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" class="product-image" />
+        <div class="product-name">${product.name}</div>
+        <div class="product-price">${product.price}</div>
+        <div class="product-category">${product.category}</div>
+      `;
+
+      productsContainer.appendChild(card);
+    });
+  }
+
+  // Initial render with all products
+  renderProducts();
+
+  // Add event listener to search input
+  searchInput.addEventListener('input', (e) => {
+    const searchText = e.target.value;
+    renderProducts(searchText);
+  });
+</script>
+
+</body>
+</html>

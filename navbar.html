@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Navbar — Home, About, Services, Contact</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --nav:#0b1220;
+      --accent:#10b981;
+      --text:#e6eef6;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071024 0%, #07182a 100%);color:var(--text);min-height:100vh}
+
+    /* Navbar layout */
+    .nav-wrapper{background:var(--nav);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(2,6,23,.6)}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo{width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:inline-block}
+    .brand span{font-size:1.05rem;letter-spacing:.4px}
+
+    /* Main nav links */
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--text);text-decoration:none;padding:8px 10px;border-radius:6px;transition:background .18s, transform .12s}
+    .nav-links a:hover,.nav-links a:focus{background:rgba(255,255,255,0.03);transform:translateY(-1px)}
+
+    /* CTA (optional) */
+    .cta{padding:8px 12px;border-radius:8px;background:var(--accent);color:#022; font-weight:600;text-decoration:none}
+
+    /* Hamburger (checkbox hack) */
+    .nav-toggle{display:none}
+    .hamburger{display:none;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center;border-radius:8px}
+    .hamburger .bar{display:block;width:22px;height:2px;background:var(--text);position:relative}
+    .hamburger .bar::before,.hamburger .bar::after{content:'';position:absolute;left:0;width:22px;height:2px;background:var(--text);transition:transform .18s,opacity .18s}
+    .hamburger .bar::before{top:-7px}
+    .hamburger .bar::after{top:7px}
+
+    /* Mobile nav panel (hidden by default) */
+    .mobile-panel{display:none}
+
+    /* ----------------- Responsive rules ----------------- */
+    @media (max-width:600px){
+      nav{height:56px}
+      .nav-links{display:none}
+      .hamburger{display:flex}
+
+      /* Show the mobile menu when checkbox is checked */
+      .nav-toggle:checked + .hamburger .bar{background:transparent}
+      .nav-toggle:checked + .hamburger .bar::before{transform:translateY(7px) rotate(45deg)}
+      .nav-toggle:checked + .hamburger .bar::after{transform:translateY(-7px) rotate(-45deg)}
+
+      /* Mobile panel styles */
+      .mobile-panel{display:block;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px}
+      .mobile-panel a{display:block;padding:12px;border-radius:8px;color:var(--text);text-decoration:none;margin-bottom:6px}
+      .mobile-panel a:hover{background:rgba(255,255,255,0.03)}
+
+      /* Place mobile panel below the nav bar when toggled */
+      .nav-toggle:not(:checked) ~ .mobile-panel{display:none}
+    }
+
+    /* Accessibility focus outline */
+    a:focus{outline:3px solid rgba(16,185,129,.18);outline-offset:3px}
+
+    /* Small utility spacing for demo content */
+    main{padding:36px 16px}
+    h1{margin-top:0}
+  </style>
+</head>
+<body>
+  <header class="nav-wrapper">
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <div class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <span>MySite</span>
+        </div>
+
+        <!-- Checkbox toggle (no JS) -->
+        <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-hidden="true">
+        <label class="hamburger" for="nav-toggle" aria-label="Toggle navigation">
+          <span class="bar"></span>
+        </label>
+
+        <!-- Desktop links -->
+        <div class="nav-links" role="menubar">
+          <a role="menuitem" href="./Home.html">Home</a>
+          <a role="menuitem" href="./About.html">About</a>
+          <a role="menuitem" href="#services">Services</a>
+          <a role="menuitem" href="#contact">Contact</a>
+          <a class="cta" href="#contact">Get in touch</a>
+        </div>
+      </nav>
+
+      <!-- Mobile panel (appears under 600px when checkbox is checked) -->
+      <div class="mobile-panel" aria-hidden="true">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home"><h1>Home</h1><p>Welcome! Resize the browser to under 600px to see the hamburger menu.</p></section>
+    <section id="about"><h2>About</h2><p>Simple responsive navbar using only HTML + CSS (media queries + checkbox hack).</p></section>
+    <section id="services"><h2>Services</h2><p>Describe services here.</p></section>
+    <section id="contact"><h2>Contact</h2><p>Contact details or form here.</p></section>
+  </main>
+</body>
+</html>
